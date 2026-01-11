@@ -110,11 +110,19 @@ $projects = $person->get('projects');
                     </div>
                 </div>
                 <div class="about-text">
-                    <h3>Turning Ideas into Digital Experiences</h3>
-                    <p>I'm a passionate frontend developer with 5+ years of experience creating modern, responsive
-                        websites and web applications. I specialize in HTML, CSS, JavaScript, and React.</p>
-                    <p>My approach combines technical expertise with an eye for design, ensuring that every project I
-                        work on is both functional and aesthetically pleasing.</p>
+                    <h3>Turning Ideas into Practical Digital Solutions</h3>
+                    <p>
+                        I'm a Computer Science student and junior full-stack developer who enjoys building real-world
+                        web
+                        applications that solve everyday problems. I work with HTML, CSS, JavaScript, PHP, MySQL,
+                        and Java Spring Boot, and I'm also exploring Flutter for mobile apps.
+                    </p>
+                    <p>
+                        I've built practical systems such as invoice due-date tracking with Telegram bot alerts,
+                        small business management tools, and academic projects. My approach focuses on clean logic,
+                        usability, and continuous self-learning to improve both technical and problem-solving skills.
+                    </p>
+
                     <div class="about-info">
                         <div class="info-item">
                             <span class="info-label">Name:</span>
@@ -155,7 +163,7 @@ $projects = $person->get('projects');
                         <p><?= $skill['description'] ?></p>
                         <div class="skill-level">
                             <div class="level-bar" data-level="<?= $skill['percentage'] ?>"></div>
-                            <span><?= $skill['percentage']?>%</span>
+                            <span><?= $skill['percentage'] ?>%</span>
                         </div>
                     </div>
                 <?php endforeach ?>
@@ -181,9 +189,10 @@ $projects = $person->get('projects');
                     <div class="project-card" data-category="<?= $project['category'] ?>">
                         <div class="project-image">
                             <div class="project-overlay">
-                                <a href="<?= $project['link'] ?>" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="<?= $project['link'] ?>" class="project-link"><i
+                                        class="fas fa-external-link-alt"></i></a>
                             </div>
-                            <div class="project-category"><?= $project['category']=="app"?"Web App":"" ?></div>
+                            <div class="project-category"><?= $project['category'] == "app" ? "Web App" : "" ?></div>
                         </div>
                         <div class="project-info">
                             <h3><?= $project['title'] ?></h3>
@@ -196,7 +205,7 @@ $projects = $person->get('projects');
                         </div>
                     </div>
                 <?php endforeach ?>
-                
+
             </div>
         </div>
     </section>
@@ -215,7 +224,7 @@ $projects = $person->get('projects');
                             <i class="fas fa-envelope"></i>
                             <div>
                                 <h4>Email</h4>
-                                <p><?= $email?></p>
+                                <p><?= $email ?></p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -231,7 +240,7 @@ $projects = $person->get('projects');
                             <i class="fas fa-map-marker-alt"></i>
                             <div>
                                 <h4>Location</h4>
-                                <p><?= $location?></p>
+                                <p><?= $location ?></p>
                             </div>
                         </div>
                     </div>
