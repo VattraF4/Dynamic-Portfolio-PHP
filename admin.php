@@ -5,11 +5,11 @@ session_start();
 // Authentication check
 if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     // Redirect to login page
-    header('Location: ../auth/login.php');
+    header('Location: auth/login.php');
     exit;
 }
 
-include('../models/Person.php');
+include('person.php');
 
 $person = new Person();
 $message = '';

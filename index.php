@@ -1,6 +1,6 @@
 <?php
 session_start();
-include('models/person.php');
+include('person.php');
 $person = new person();
 $first_name = $person->getFirstName();
 $last_name = $person->getLastName();
@@ -31,6 +31,8 @@ $projects = $person->get('projects');
     <title>Ra Vattra | Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
         rel="stylesheet">
@@ -153,7 +155,7 @@ $projects = $person->get('projects');
                         <p><?= $skill['description'] ?></p>
                         <div class="skill-level">
                             <div class="level-bar" data-level="<?= $skill['percentage'] ?>"></div>
-                            <span>95%</span>
+                            <span><?= $skill['percentage']?>%</span>
                         </div>
                     </div>
                 <?php endforeach ?>

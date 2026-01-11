@@ -21,6 +21,30 @@
     },
     "skills": [
         {
+            "name": "Java Spring Boot",
+            "percentage": "80",
+            "icon": "fa-solid fa-leaf",
+            "description": "Create RESFul API with CRUP operation  and work with micro service "
+        },
+        {
+            "name": "Flutter",
+            "percentage": "50",
+            "icon": "devicon-flutter-plain",
+            "description": "Developed a real-time chat mobile app using Flutter and Firebase, with authentication and live messaging features."
+        },
+         {
+            "name": "PHP",
+            "percentage": "95",
+            "icon": "devicon-php-plain",
+            "description": "Building real-world web systems using Core PHP and MySQL, including authentication, invoice tracking, and small business management tools."
+        },
+         {
+            "name": "C#",
+            "percentage": "90",
+            "icon": "devicon-csharp-plain",
+            "description": "Built Windows desktop applications using C#, focusing on forms, event handling, and simple utility tools."
+        },
+        {
             "name": "HTML5",
             "percentage": "85",
             "icon": "fab fa-html5",
@@ -34,16 +58,12 @@
         },
         {
             "name": "JavaScript",
-            "percentage": "85",
+            "percentage": "65",
             "icon": "fab fa-js",
             "description": "ES6+, modern frameworks, DOM manipulation, and API integration."
-        },
-        {
-            "name": "ReactJS",
-            "percentage": "85",
-            "icon": "fab fa-react",
-            "description": "Component-based architecture, hooks, state management, and Next.js."
         }
+       
+       
     ],
     "projects": [
         {
