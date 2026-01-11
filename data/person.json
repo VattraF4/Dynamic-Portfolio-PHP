@@ -1,0 +1,78 @@
+{
+    "personal": {
+        "first_name": "Vattra",
+        "last_name": "Ra",
+        "email": "vattraramo13@gmail.com",
+        "phone": [
+            "0975361899\r",
+            "0969666911"
+        ],
+        "location": "Phnom Penh, Cambodia",
+        "title": "Full Stack Web Developer",
+        "description": "I create beautiful, functional websites with clean code and modern design principles. Passionate about user experience and responsive design.",
+        "status": "Busy"
+    },
+    "social": {
+        "github": "https:\/\/github.com\/VattraF4",
+        "linkedin": "",
+        "twitter": "",
+        "instagram": "",
+        "facebook": ""
+    },
+    "skills": [
+        {
+            "name": "HTML5",
+            "percentage": "85",
+            "icon": "fab fa-html5",
+            "description": "Semantic markup, accessibility, and modern HTML5 APIs."
+        },
+        {
+            "name": "CSS3",
+            "percentage": "85",
+            "icon": "fab fa-css3-alt",
+            "description": "Responsive design, flexbox, grid, animations, and CSS frameworks."
+        },
+        {
+            "name": "JavaScript",
+            "percentage": "85",
+            "icon": "fab fa-js",
+            "description": "ES6+, modern frameworks, DOM manipulation, and API integration."
+        },
+        {
+            "name": "ReactJS",
+            "percentage": "85",
+            "icon": "fab fa-react",
+            "description": "Component-based architecture, hooks, state management, and Next.js."
+        }
+    ],
+    "projects": [
+        {
+            "title": "Hotel Booking System",
+            "category": "app",
+            "description": "Modern hotel booking website with responsive design and intuitive user interface.",
+            "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "PHP",
+                "MySQL"
+            ],
+            "link": "https:\/\/github.com\/VattraF4\/hotelbooking"
+        },
+        {
+            "title": "Tracking and Alerting App",
+            "category": "app",
+            "description": "Tracking invoice in every project to claim payment and alert to group telegram via bot to remind team for payments.",
+            "tags": [
+                "PHP",
+                "HTML",
+                "MySQL",
+                "Telegram_Bot",
+                "CSS"
+            ],
+            "link": "https:\/\/github.com\/VattraF4\/invoicetracking"
+        }
+    ],
+    "education": [],
+    "experience": []
+}
