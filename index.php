@@ -1,6 +1,12 @@
 <?php
+//Start session
 session_start();
-include('person.php');
+
+//include config
+include('config/config.php');
+
+//include models
+include(ROOT_PATH . '/models/person.php');
 $person = new person();
 $first_name = $person->getFirstName();
 $last_name = $person->getLastName();
@@ -188,6 +194,7 @@ $projects = $person->get('projects');
                     <!-- Project 1 -->
                     <div class="project-card" data-category="<?= $project['category'] ?>">
                         <div class="project-image">
+                            <img src="<?= htmlspecialchars($project['image'] ?? 'assets/image/default.jpg') ?>"class="project-photo">
                             <div class="project-overlay">
                                 <a href="<?= $project['link'] ?>" class="project-link"><i
                                         class="fas fa-external-link-alt"></i></a>

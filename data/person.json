@@ -4,7 +4,7 @@
         "last_name": "Ra",
         "email": "vattraramo13@gmail.com",
         "phone": [
-            "0975361899\r",
+            "0975361899",
             "0969666911"
         ],
         "location": "Phnom Penh, Cambodia",
@@ -32,13 +32,13 @@
             "icon": "devicon-flutter-plain",
             "description": "Developed a real-time chat mobile app using Flutter and Firebase, with authentication and live messaging features."
         },
-         {
+        {
             "name": "PHP",
             "percentage": "95",
             "icon": "devicon-php-plain",
             "description": "Building real-world web systems using Core PHP and MySQL, including authentication, invoice tracking, and small business management tools."
         },
-         {
+        {
             "name": "C#",
             "percentage": "90",
             "icon": "devicon-csharp-plain",
@@ -62,8 +62,6 @@
             "icon": "fab fa-js",
             "description": "ES6+, modern frameworks, DOM manipulation, and API integration."
         }
-       
-       
     ],
     "projects": [
         {
@@ -91,6 +89,27 @@
                 "CSS"
             ],
             "link": "https:\/\/github.com\/VattraF4\/invoicetracking"
+        },
+        {
+            "title": "Khmer Dictionary",
+            "category": "mobile",
+            "description": "I built a Telegram Bot dictionary to use in both personal account and groups.",
+            "tags": [
+                "PHP",
+                "MySQL",
+                "Telegram"
+            ],
+            "link": "https:\/\/t.me\/vattra_php_bot"
+        },
+        {
+            "title": "Chat App",
+            "category": "app",
+            "description": "Real-time chat app with user authentication and live messaging features.",
+            "tags": [
+                "Flutter",
+                "Firebase"
+            ],
+            "link": "https:\/\/github.com\/VattraF4\/chatapp"
         }
     ],
     "education": [],

@@ -1,6 +1,9 @@
 <?php
 session_start();
 
+//Include config
+include('../config/config.php');
+
 // Hardcoded credentials (you can change these)
 $admin_username = 'admin';
 $admin_password = 'Vattra123$'; // Change this to a strong password
@@ -14,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($username === $admin_username && $password === $admin_password) {
         $_SESSION['loggedin'] = true;
         $_SESSION['username'] = $username;
-        header('Location: ../admin/');
+        header('Location: ../auth/admin.php');
         exit;
     } else {
         $error = 'Invalid username or password!';

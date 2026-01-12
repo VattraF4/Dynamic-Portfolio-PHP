@@ -505,12 +505,13 @@ img {
     gap: 30px;
 }
 
+/* Project card container */
 .project-card {
-    background-color: white;
+    background: white;
     border-radius: var(--border-radius);
-    overflow: hidden;
+    overflow: hidden; /* This prevents image from overflowing */
     box-shadow: var(--shadow);
-    transition: var(--transition);
+    transition: transform 0.3s ease;
 }
 
 .project-card:hover {
@@ -518,23 +519,39 @@ img {
 }
 
 .project-image {
-    height: 200px;
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    height: 200px; /* Fixed height for consistency */
     position: relative;
+    overflow: hidden; /* This is important! */
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+/* Project Photo */
+.project-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes images fit perfectly */
+    object-position: center; /* Centers the image */
+    display: block; /* Removes extra space below image */
+    transition: transform 0.5s ease;
 }
 
+/* Hover effect */
+.project-card:hover .project-photo {
+    transform: scale(1.05);
+}
+
+/* Overlay styling */
 .project-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: var(--transition);
+    transition: opacity 0.3s ease;
 }
 
 .project-card:hover .project-overlay {
@@ -558,16 +575,18 @@ img {
     color: var(--primary-color);
 }
 
+/* Category badge */
 .project-category {
     position: absolute;
     top: 15px;
     right: 15px;
-    background-color: white;
-    color: var(--primary-color);
-    padding: 5px 10px;
-    border-radius: 30px;
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 500;
+    z-index: 2; /* Make sure it's above the image */
 }
 
 .project-info {

@@ -1,17 +1,21 @@
 <?php
 ob_clean();
 session_start();
+include('../config/config.php');
+
 
 // Authentication check
 if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     // Redirect to login page
-    header('Location: auth/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
-include('person.php');
+include(ROOT_PATH.'/models/person.php');
 
 $person = new Person();
+//add functons workwith models
+require_once(ROOT_PATH.'/admin/functions-2.php');
 $message = '';
 
 // Get current data BEFORE any processing
@@ -167,6 +171,7 @@ if (isset($_GET['action'])) {
     }
 }
 
+
 // Determine current tab
 $current_tab = isset($_GET['tab']) ? $_GET['tab'] : 'personal';
 
@@ -182,298 +187,7 @@ $projects = $person->get('projects');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Admin Panel</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* ... (keep the same CSS styles from previous version) ... */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f5f5;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .admin-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-        
-        .admin-header {
-            background: #2c3e50;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
-        
-        .admin-header h1 {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-        
-        .admin-nav {
-            background: #34495e;
-            display: flex;
-            flex-wrap: wrap;
-        }
-        
-        .nav-link {
-            padding: 15px 25px;
-            color: #ecf0f1;
-            text-decoration: none;
-            display: block;
-            border-bottom: 3px solid transparent;
-            transition: all 0.3s;
-        }
-        
-        .nav-link:hover,
-        .nav-link.active {
-            background: #2c3e50;
-            color: white;
-            border-bottom: 3px solid #3498db;
-        }
-        
-        .alert {
-            padding: 12px 20px;
-            margin: 20px;
-            border-radius: 5px;
-            font-weight: 500;
-        }
-        
-        .alert.success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .alert.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .alert.info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
-        }
-        
-        .tab-content {
-            padding: 30px;
-        }
-        
-        .form-section {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            border: 1px solid #e9ecef;
-        }
-        
-        .form-section h3 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #3498db;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #495057;
-            font-weight: 500;
-        }
-        
-        .form-control {
-            width: 100%;
-            padding: 10px 15px;
-            border: 1px solid #ced4da;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-        
-        .form-control:focus {
-            outline: none;
-            border-color: #3498db;
-            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
-        }
-        
-        .form-row {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 15px;
-        }
-        
-        .form-row .form-group {
-            flex: 1;
-            margin-bottom: 0;
-        }
-        
-        .array-item {
-            background: white;
-            padding: 20px;
-            border-radius: 5px;
-            border: 1px solid #dee2e6;
-            margin-bottom: 15px;
-            position: relative;
-        }
-        
-        .remove-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: #e74c3c;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        
-        .remove-btn:hover {
-            background: #c0392b;
-        }
-        
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 500;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-primary {
-            background: #3498db;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #2980b9;
-        }
-        
-        .btn-secondary {
-            background: #2ecc71;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: #27ae60;
-        }
-        
-        .btn-danger {
-            background: #e74c3c;
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background: #c0392b;
-        }
-        
-        .btn-info {
-            background: #f39c12;
-            color: white;
-        }
-        
-        .btn-info:hover {
-            background: #d68910;
-        }
-        
-        .preview-box {
-            background: white;
-            padding: 20px;
-            border-radius: 5px;
-            border: 1px solid #dee2e6;
-            margin-top: 20px;
-        }
-        
-        .preview-box h4 {
-            margin-bottom: 15px;
-            color: #2c3e50;
-        }
-        
-        pre {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            font-size: 14px;
-            max-height: 400px;
-        }
-        
-        /* Additional styles for better form display */
-        .skill-row-number {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: #3498db;
-            color: white;
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        
-        .array-item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #dee2e6;
-        }
-        
-        .array-item-header h4 {
-            margin: 0;
-            color: #2c3e50;
-        }
-        
-        @media (max-width: 768px) {
-            .form-row {
-                flex-direction: column;
-                gap: 0;
-            }
-            
-            .action-buttons {
-                flex-direction: column;
-            }
-            
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="admin-style.css">
 </head>
 <body>
     <div class="admin-container">
@@ -507,7 +221,7 @@ $projects = $person->get('projects');
         <div class="tab-content">
             <!-- Personal Info Tab -->
             <?php if ($current_tab === 'personal'): ?>
-            <form method="POST">
+            <form method="POST"enctype="multipart/form-data">
                 <div class="form-section">
                     <h3><i class="fas fa-user"></i> Personal Information</h3>
                     
@@ -581,6 +295,43 @@ $projects = $person->get('projects');
                             <option value="Not Available" <?php echo (($personal['status'] ?? '') == 'Not Available') ? 'selected' : ''; ?>>Not Available</option>
                         </select>
                     </div>
+                     <!-- Current Image Display -->
+    <?php if (!empty($personal['profile_image'])): ?>
+    <div style="margin-bottom: 15px;">
+        <img src="../<?php echo htmlspecialchars($personal['profile_image']); ?>" 
+             alt="Current Profile" 
+             style="max-width: 150px; max-height: 150px; border-radius: 10px; border: 2px solid #dee2e6;">
+        <div style="margin-top: 5px; font-size: 12px; color: #6c757d;">
+            Current: <?php echo basename($personal['profile_image']); ?>
+        </div>
+    </div>
+    <?php endif; ?>
+    
+    <!-- File Upload -->
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="file" name="profile_image_upload" 
+               id="profile_image_upload" 
+               accept=".jpg,.jpeg,.png,.gif,.webp"
+               style="flex-grow: 1;">
+        <button type="button" onclick="document.getElementById('profile_image_upload').value='';" 
+                class="btn" style="background: #6c757d; padding: 8px 12px;">
+            Clear
+        </button>
+    </div>
+    
+    <!-- URL Input (alternative) -->
+    <div style="margin-top: 10px;">
+        <label style="font-size: 14px;">Or enter image URL:</label>
+        <input type="text" name="profile_image" 
+               class="form-control" 
+               value="<?php echo htmlspecialchars($personal['profile_image'] ?? 'assets/images/profile.jpg'); ?>"
+               placeholder="e.g., assets/images/profile.jpg OR upload above">
+    </div>
+    
+    <small style="color: #6c757d; display: block; margin-top: 5px;">
+        Upload JPG, PNG, GIF, or WebP (max 5MB) or enter URL
+    </small>
+</div>
                 </div>
                 
                 <div class="action-buttons">
@@ -797,7 +548,7 @@ $projects = $person->get('projects');
             
             <!-- Projects Tab - FIXED VERSION -->
             <?php if ($current_tab === 'projects'): ?>
-            <form method="POST">
+            <form method="POST" enctype="multipart/form-data">
                 <div class="form-section">
                     <h3><i class="fas fa-briefcase"></i> Projects</h3>
                     <p>Showcase your best work</p>
@@ -862,8 +613,31 @@ $projects = $person->get('projects');
                                                class="form-control"
                                                value="<?php echo htmlspecialchars($project['link'] ?? ''); ?>"
                                                placeholder="https://example.com">
+                                    </div>                                    
+                                </div>
+                                 <!-- Current Image Display -->
+                                <?php if (!empty($project['image'])): ?>
+                                <div style="margin-bottom: 15px;">
+                                    <img src="../<?php echo htmlspecialchars($project['image']); ?>" 
+                                        alt="Current Project Image" 
+                                        style="max-width: 200px; max-height: 150px; border-radius: 5px; border: 1px solid #dee2e6;">
+                                    <div style="margin-top: 5px; font-size: 12px; color: #6c757d;">
+                                        Current: <?php echo basename($project['image']); ?>
                                     </div>
                                 </div>
+                                <?php endif; ?>
+                                   <!-- File Upload -->
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="file" name="project_image_upload[]" 
+                                        accept=".jpg,.jpeg,.png,.gif,.webp"
+                                        style="flex-grow: 1;">
+                                    <button type="button" onclick="this.previousElementSibling.value='';" 
+                                            class="btn" style="background: #6c757d; padding: 8px 12px;">
+                                        Clear
+                                    </button>
+                                </div>
+    
+                                
                             </div>
                             <?php endforeach; ?>
                         <?php else: ?>
@@ -914,7 +688,16 @@ $projects = $person->get('projects');
                                                class="form-control"
                                                placeholder="https://example.com">
                                     </div>
+                                   
                                 </div>
+                                 <!-- Image Upload -->
+                                    <!-- <div class="form-group">
+                                        <label>Upload Image</label>
+                                        <input type="file" name="project_image_upload" 
+                                            class="form-control" 
+                                            accept=".jpg,.jpeg,.png,.gif">
+                                        <small style="color: #6c757d;">Max size: 5MB | Formats: JPG, PNG, GIF</small>
+                                    </div> -->
                             </div>
                         <?php endif; ?>
                     </div>
@@ -938,6 +721,7 @@ $projects = $person->get('projects');
                     </a>
                 </div>
             </form>
+
             <?php endif; ?>
             
             <!-- Preview Tab -->

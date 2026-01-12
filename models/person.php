@@ -2,26 +2,31 @@
 class Person
 {
     private $data = [];
-    private $jsonFile = 'data/person.json';
-
+    private $jsonFile = __DIR__ . '/../data/person.json';
+    private static $jsonFileSample = __DIR__ . '/../data/person.json';
+    
+    public static function getJsonFile()
+    {
+        return realpath(self::$jsonFileSample) ;
+    }
     public function __construct()
     {
         $this->loadData();
     }
 
     // Load data from JSON file
-    private function loadData()
+    public function loadData()
     {
         if (file_exists($this->jsonFile)) {
             $json = file_get_contents($this->jsonFile);
-            $this->data = json_decode($json, true);
+            $data = json_decode($json, true);
 
-            // If JSON is invalid, use defaults
-            if ($this->data === null) {
+            if (json_last_error() === JSON_ERROR_NONE) {
+                $this->data = $data;
+            } else {
                 $this->data = $this->getDefaultData();
             }
         } else {
-            // Use default data and create JSON file
             $this->data = $this->getDefaultData();
             $this->saveData();
         }
@@ -51,7 +56,8 @@ class Person
                 'location' => 'Phnom Penh, Cambodia',
                 'title' => 'Full Stack Web Developer',
                 'description' => 'I create beautiful, functional websites with clean code and modern design principles. Passionate about user experience and responsive design.',
-                'status' => 'Available'
+                'status' => 'Available',
+                'image' => 'vattra_profile.png'
             ],
             'social' => [
                 'github' => 'https://github.com/VattraF4',
@@ -174,6 +180,9 @@ class Person
     public function getDescription(){
         return $this->get('personal.description');
     }
+    public function getImage(){
+        return $this->get('personal.image');
+    }
 
     // Array operations
     public function addItem($key, $item)
@@ -221,5 +230,6 @@ class Person
         }
         return $this;
     }
-}
+
+    }
 ?>
