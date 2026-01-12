@@ -10,7 +10,9 @@
         "location": "Phnom Penh, Cambodia",
         "title": "Full Stack Web Developer",
         "description": "I create beautiful, functional websites with clean code and modern design principles. Passionate about user experience and responsive design.",
-        "status": "Busy"
+        "status": "Busy",
+        "profile_image": "uploads\/profile\/6964e373ad1a7.png",
+        "about_image": "assets\/images\/about.jpg"
     },
     "social": {
         "github": "https:\/\/github.com\/VattraF4",

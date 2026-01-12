@@ -2,7 +2,9 @@
 require_once(__DIR__.'/../../models/Person.php');
 // File upload handler
 function handleUpload($fileInput, $uploadDir, $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp']) {
-    if (!isset($_FILES[$fileInput]) || $_FILES[$fileInput]['error'] === UPLOAD_ERR_NO_FILE) {
+    
+//check if file is uploaded
+if (!isset($_FILES[$fileInput]) || $_FILES[$fileInput]['error'] === UPLOAD_ERR_NO_FILE) {
         return ['error' => 'No file selected'];
     }
     
@@ -47,6 +49,10 @@ function handleUpload($fileInput, $uploadDir, $allowedTypes = ['jpg', 'jpeg', 'p
     
     return ['error' => 'Failed to upload file'];
 }
+
+
+
+
 
 // Delete old file
 function deleteOldFile($filePath) {

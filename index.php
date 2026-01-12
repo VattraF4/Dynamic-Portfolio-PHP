@@ -148,7 +148,10 @@ $projects = $person->get('projects');
                                 style="color: <?= $status == 'Busy' ? 'red' : '' ?>"><?= $status ?></span>
                         </div>
                     </div>
-                    <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a>
+                    <a href="assets\sources\Ra_Vattra-Resume-Junior_Web_Developer.pdf" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                            Downlaod CV
+                    </a>
                 </div>
             </div>
         </div>
@@ -194,7 +197,8 @@ $projects = $person->get('projects');
                     <!-- Project 1 -->
                     <div class="project-card" data-category="<?= $project['category'] ?>">
                         <div class="project-image">
-                            <img src="<?= htmlspecialchars($project['image'] ?? 'assets/image/default.jpg') ?>"class="project-photo">
+                            <img src="<?= htmlspecialchars($project['image'] ?? 'assets/image/default.jpg') ?>"
+                                class="project-photo">
                             <div class="project-overlay">
                                 <a href="<?= $project['link'] ?>" class="project-link"><i
                                         class="fas fa-external-link-alt"></i></a>

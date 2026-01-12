@@ -57,7 +57,8 @@ class Person
                 'title' => 'Full Stack Web Developer',
                 'description' => 'I create beautiful, functional websites with clean code and modern design principles. Passionate about user experience and responsive design.',
                 'status' => 'Available',
-                'image' => 'vattra_profile.png'
+                'image' => 'vattra_profile.png',
+                'about_image' => 'about.jpge'
             ],
             'social' => [
                 'github' => 'https://github.com/VattraF4',

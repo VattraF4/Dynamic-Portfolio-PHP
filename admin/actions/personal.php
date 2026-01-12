@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['personal_info'])) {
     
     // Handle file uploads
     if (isset($_FILES['profile_image_upload']['error']) && $_FILES['profile_image_upload']['error'] === UPLOAD_ERR_OK) {
-        $result = handleUpload('profile_image_upload', '../../uploads/profile');
+        $result = handleUpload('profile_image_upload', '/../../uploads/profile');
         if (isset($result['success'])) {
             $personalData['profile_image'] = $result['url'];
         } elseif (isset($result['error'])) {
